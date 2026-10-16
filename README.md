@@ -1,6 +1,6 @@
 # Login System 🔐
 
-A full-stack authentication system built using React.js, Node.js, Express.js, and MongoDB Atlas. This project allows users to register and log in securely using JWT (JSON Web Token) authentication.
+A full-stack authentication system built using React.js, Node.js, Express.js, and MongoDB Atlas. This project allows users to register and log in using JWT (JSON Web Token) authentication.
 
 ## 🚀 Features
 
@@ -8,7 +8,7 @@ A full-stack authentication system built using React.js, Node.js, Express.js, an
 - User Login
 - JWT-based Authentication
 - MongoDB Atlas Database Integration
-- Password Hashing (if implemented)
+- Password hashing with bcryptjs
 - REST API using Express.js
 - React.js Frontend
 - Environment Variables for Sensitive Configuration
@@ -20,7 +20,7 @@ A full-stack authentication system built using React.js, Node.js, Express.js, an
 - JavaScript
 - HTML5
 - CSS3
-- Fetch API or Axios (depending on implementation)
+- Axios
 
 ### Backend
 - Node.js
@@ -36,21 +36,23 @@ A full-stack authentication system built using React.js, Node.js, Express.js, an
 
 ```text
 login-system/
-├── frontend/
+├── frontend-login/
 │   ├── public/
 │   ├── src/
 │   ├── package.json
 │   └── ...
-├── backend/
+├── backend-login/
+│   ├── config/
+│   ├── controllers/
+│   ├── midddleware/
+│   ├── models/
+│   ├── routes/
 │   ├── server.js
 │   ├── package.json
-│   ├── .env
 │   └── ...
 ├── .gitignore
 └── README.md
 ```
-
-*Note: Update the folder structure according to your actual project.*
 
 ## ⚙️ Prerequisites
 
@@ -72,15 +74,15 @@ cd login-system
 ### 2. Set Up the Backend
 
 ```bash
-cd backend
+cd backend-login
 npm install
 ```
 
-Create a `.env` file inside the `backend` folder and add:
+Create a `.env` file inside `backend-login` and add:
 
 ```env
 PORT=5000
-MONGO_URI=your_mongodb_atlas_connection_string
+MONGODB_URI=your_mongodb_atlas_connection_string
 JWT_SECRET=your_strong_random_secret
 ```
 
@@ -94,7 +96,7 @@ Replace the placeholder values with your actual configuration.
 2. Create a database user.
 3. Configure Network Access to allow your development environment.
 4. Copy the connection string.
-5. Add it to `MONGO_URI` in your backend `.env` file.
+5. Add it to `MONGODB_URI` in your backend `.env` file.
 
 ### 4. Start the Backend
 
@@ -102,13 +104,7 @@ Replace the placeholder values with your actual configuration.
 npm start
 ```
 
-If your `package.json` does not define a `start` script, use:
-
-```bash
-node server.js
-```
-
-For development, if Nodemon is configured:
+For development, run:
 
 ```bash
 npm run dev
@@ -119,14 +115,8 @@ npm run dev
 Open a new terminal:
 
 ```bash
-cd frontend
+cd frontend-login
 npm install
-npm start
-```
-
-If your React project uses Vite, run:
-
-```bash
 npm run dev
 ```
 
@@ -149,14 +139,14 @@ Update these examples to match your actual backend routes.
 |---|---|---|
 | POST | `/api/auth/register` | Register a new user |
 | POST | `/api/auth/login` | Log in an existing user |
-| GET | `/api/auth/profile` | Access a protected user profile, if implemented |
+| GET | `/api/auth/me` | Access the authenticated user's profile |
 
 ## 🔒 Security Notes
 
 - Store secrets in environment variables.
 - Add `.env` to `.gitignore`.
 - Never commit database credentials or JWT secrets to GitHub.
-- Hash passwords using a suitable password-hashing library such as bcrypt.
+- Passwords are hashed with bcryptjs.
 - Validate user input on the backend.
 - Verify JWTs on protected routes.
 - Use HTTPS and appropriate security settings in production.
@@ -182,6 +172,8 @@ Before deployment:
 - Configure CORS for the frontend domain.
 - Set the frontend's API URL to the deployed backend URL.
 - Use HTTPS in production.
+
+The frontend uses Vite. Run `npm run build` from `frontend-login` to generate the production `dist/` output. Vite creates this folder automatically; it is generated build output and should not be committed to GitHub.
 
 ## 👨‍💻 Author
 
