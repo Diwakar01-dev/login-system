@@ -15,7 +15,7 @@ const userSchema = new monoose.Schema(
             required: true,
             unique: true,
             lowercase: true,
-            TRIM: true
+            trim: true
         },
 
         password: {
