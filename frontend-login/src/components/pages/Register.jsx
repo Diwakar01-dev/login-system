@@ -67,8 +67,8 @@ export default function Register() {
       <div className="form-heading"><span className="form-kicker">GET STARTED FOR FREE</span><h2>Create Your Account</h2><p>Set up your workspace in just a few steps</p></div>
       {serverError && <div className="form-alert" role="alert">{serverError}</div>}
       <form className="auth-form auth-form--register" onSubmit={submit} noValidate>
-        <InputField id="register-name" name="name" label="Full name" placeholder="Alex Morgan" autoComplete="name" icon={UserRound} value={form.name} onChange={update} error={errors.name} />
-        <InputField id="register-email" name="email" label="Email address" type="email" placeholder="you@company.com" autoComplete="email" icon={AtSign} value={form.email} onChange={update} error={errors.email} />
+        <InputField id="register-name" name="name" label="Full name" placeholder="Rohan Kumar" autoComplete="name" icon={UserRound} value={form.name} onChange={update} error={errors.name} />
+        <InputField id="register-email" name="email" label="Email address" type="email" placeholder="Example123@gmail.com" autoComplete="email" icon={AtSign} value={form.email} onChange={update} error={errors.email} />
         <InputField id="register-password" name="password" label="Password" type="password" placeholder="Create a strong password" autoComplete="new-password" icon={LockKeyhole} value={form.password} onChange={update} error={errors.password} />
         <div className="password-strength" aria-live="polite"><div className="strength-track" aria-label={`Password strength: ${strength}`}>{requirements.map((item, index) => <span key={item.label} className={index < passedCount ? 'is-passed' : ''} />)}</div><span>{form.password ? strength : 'Password strength'}</span></div>
         <ul className="password-requirements">{requirements.map(({ label, test }) => <li key={label} className={test(form.password) ? 'requirement-met' : ''}>{label}</li>)}</ul>

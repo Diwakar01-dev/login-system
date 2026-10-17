@@ -62,12 +62,12 @@ export default function Login() {
       {sessionError && <div className="form-alert" role="status">{sessionError}</div>}
       {serverError && <div className="form-alert" role="alert">{serverError}</div>}
       <form className="auth-form" onSubmit={submit} noValidate>
-        <InputField id="login-email" name="email" label="Email address" type="email" placeholder="you@company.com" autoComplete="email" icon={AtSign} value={form.email} onChange={update} error={errors.email} />
+        <InputField id="login-email" name="email" label="Email address" type="email" placeholder="Admin123@gmail.com" autoComplete="email" icon={AtSign} value={form.email} onChange={update} error={errors.email} />
         <InputField id="login-password" name="password" label="Password" type="password" placeholder="Enter your password" autoComplete="current-password" icon={LockKeyhole} value={form.password} onChange={update} error={errors.password} />
         <div className="form-options"><label className="checkbox-label"><input type="checkbox" name="remember" checked={form.remember} onChange={update} /><span>Remember me</span></label><a href="mailto:support@example.com?subject=Password%20reset" className="text-link">Forgot password?</a></div>
         <Button type="submit" loading={loading} className="auth-submit">Sign in <ArrowRight size={18} /></Button>
       </form>
-      <p className="auth-switch">New to Nexa? <Link to="/register">Create an account</Link></p>
+      <p className="auth-switch">New to login-system? <Link to="/register">Create an account</Link></p>
     </>
   )
 }
